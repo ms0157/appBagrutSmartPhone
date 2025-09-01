@@ -1,0 +1,1772 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מורה לאפליקציות - הכנה לבגרות</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@400;700&display=swap');
+        body {
+            font-family: 'Heebo', sans-serif;
+            direction: rtl;
+        }
+        .text-left {
+            direction: ltr;
+            text-align: left;
+        }
+        pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        th, td {
+            border: 1px solid #e2e8f0;
+            padding: 0.75rem;
+            text-align: right;
+        }
+        th {
+            background-color: #f1f5f9;
+            font-weight: 700;
+        }
+        /* Style for the checkmark image */
+        #result-text.success::after {
+            content: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%2310b981" width="24px" height="24px"%3E%3Cpath d="M0 0h24v24H0z" fill="none"/%3E%3Cpath d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/%3E%3C/svg%3E');
+            display: inline-block;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col items-center">
+
+    <!-- Main Page -->
+    <div id="main-page" class="p-6 max-w-4xl mx-auto space-y-8 mt-10 w-full">
+        <header class="text-center">
+            <h1 class="text-5xl font-bold text-blue-800 mb-2">מורה לאפליקציות</h1>
+            <p class="text-lg text-gray-600">הכנה מקיפה ומדויקת לבחינת הבגרות</p>
+        </header>
+
+        <section class="bg-white p-6 rounded-2xl shadow-xl space-y-4">
+            <p class="text-gray-700 leading-relaxed text-lg">
+                שלום! כ"מורה לבגרות באפליקציות", ה"יהלומים" שלי ממוקדים בהכנה מקיפה ומדויקת לבחינה עצמה, תוך ליווי צמוד של התלמידים והמורים לאורך כל הדרך. אני כאן כדי להבטיח שכל פרויקט יעמוד בדרישות ושתלמידים יהיו מצוידים בידע התאורטי והמעשי הנדרש.
+            </p>
+        </section>
+
+        <div class="grid md:grid-cols-3 gap-6">
+            <!-- Diamond 1 -->
+            <button id="nav-project-diamond" class="bg-blue-600 text-white p-6 rounded-2xl shadow-lg hover:bg-blue-700 transition duration-300">
+                <h2 class="text-2xl font-semibold mb-2">ניווט מדויק לבחירת פרויקט</h2>
+                <p>בדיקת התאמה, זיהוי פערים והמלצות</p>
+            </button>
+            
+            <!-- Diamond 2 -->
+            <button id="nav-components-diamond" class="bg-blue-600 text-white p-6 rounded-2xl shadow-lg hover:bg-blue-700 transition duration-300">
+                <h2 class="text-2xl font-semibold mb-2">הטמעה והבנה של מושגי מפתח</h2>
+                <p>הכנה תיאורטית ומעשית</p>
+            </button>
+            
+            <!-- Diamond 3 -->
+            <button id="nav-support-diamond" class="bg-blue-600 text-white p-6 rounded-2xl shadow-lg hover:bg-blue-700 transition duration-300">
+                <h2 class="text-2xl font-semibold mb-2">ליווי שוטף ותמיכה מקיפה</h2>
+                <p>אסטרטגיית בחינה וסימולציות</p>
+            </button>
+        </div>
+    </div>
+
+    <!-- Project Navigation Page -->
+    <div id="project-page" class="p-6 max-w-4xl mx-auto space-y-8 mt-10 w-full hidden">
+        <header class="text-center">
+            <button id="back-to-main-from-project" class="absolute top-4 right-4 bg-gray-300 hover:bg-gray-400 text-gray-800 p-2 rounded-full transition duration-300">
+                &times;
+            </button>
+            <h1 class="text-4xl font-bold text-blue-800 mb-2">ניווט מדויק לבחירת פרויקט</h1>
+            <p class="text-lg text-gray-600">
+                בדיקת התאמה, זיהוי פערים והמלצות.
+            </p>
+        </header>
+
+        <section class="bg-white p-6 rounded-2xl shadow-xl space-y-4">
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">חלוקת ציון סופי</h2>
+            <p class="text-gray-700 leading-relaxed">
+                הציון הסופי במקצוע מורכב משני חלקים:
+            </p>
+            <ul class="list-disc list-inside text-gray-700 space-y-2">
+                <li><span class="font-bold">ציון הגשה - 50%</span>
+                    <ul class="list-circle list-inside ml-5">
+                        <li>נוכחות ופעילות במהלך השנה</li>
+                        <li>פרויקטים להגשה</li>
+                        <li>מסמך תיכון (Software Design Specification)</li>
+                        <li>פרויקט מסכם + הגנה עליו</li>
+                    </ul>
+                </li>
+                <li><span class="font-bold">בחינת בגרות חיצונית - 50%</span>
+                    <ul class="list-circle list-inside ml-5">
+                        <li>ספר פרויקט</li>
+                        <li>הפרויקט עצמו</li>
+                        <li>הגנה על הפרויקט</li>
+                    </ul>
+                </li>
+            </ul>
+            <p class="text-red-600 font-bold mt-4">
+                ⚠️ שימו לב: פרויקט שאינו רץ בזמן הבחינה נכשל.
+            </p>
+        </section>
+
+        <section class="bg-white p-6 rounded-2xl shadow-xl space-y-4">
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">מחוון הערכת פרויקט</h2>
+            <p class="text-gray-700 leading-relaxed">
+                מחוון זה מציג את דרישות החובה והמשקלים שלהן, כפי שנדרש על ידי משרד החינוך.
+            </p>
+            <div class="overflow-x-auto">
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="py-2 px-4">מרכיב</th>
+                            <th class="py-2 px-4">משקל</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="py-2 px-4">הצגה ושליטה בפרויקט</td>
+                            <td class="py-2 px-4">10%</td>
+                        </tr>
+                        <tr>
+                            <td class="py-2 px-4">פרויקט עובד</td>
+                            <td class="py-2 px-4">10%</td>
+                        </tr>
+                        <tr>
+                            <td class="py-2 px-4">אחסון וטיפול בבסיס נתונים (כפי שמצוין בדרישות)</td>
+                            <td class="py-2 px-4">10%</td>
+                        </tr>
+                        <tr>
+                            <td class="py-2 px-4">שליטה בקוד</td>
+                            <td class="py-2 px-4">25%</td>
+                        </tr>
+                        <tr>
+                            <td class="py-2 px-4 font-bold">שימוש בחומר התיאורטי לפרויקט שמומש</td>
+                            <td class="py-2 px-4">15%</td>
+                        </tr>
+                        <tr>
+                            <td class="py-2 px-4">הרחבה ראשונה</td>
+                            <td class="py-2 px-4">10%</td>
+                        </tr>
+                        <tr>
+                            <td class="py-2 px-4">הרחבה שנייה</td>
+                            <td class="py-2 px-4">10%</td>
+                        </tr>
+                        <tr>
+                            <td class="py-2 px-4 font-bold">הרחבות נוספות</td>
+                            <td class="py-2 px-4">עד 10 נקודות בונוס</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="bg-white p-6 rounded-2xl shadow-xl space-y-4">
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">בודק התאמה</h2>
+            <p class="text-gray-700 leading-relaxed">
+                סמן את הרכיבים ששולבו בפרויקט שלך כדי לבדוק אם אתה עומד בדרישות.
+            </p>
+            <form id="project-checker-form" class="space-y-4">
+                <h3 class="text-xl font-bold mt-6 mb-2">בסיס נתונים (חובה)</h3>
+                <div class="flex flex-col gap-2">
+                    <div class="flex items-center">
+                        <input type="checkbox" id="dbStorage" value="db" class="rounded text-blue-600 focus:ring-blue-500">
+                        <label for="dbStorage" class="mr-2 text-gray-700">בסיס נתונים (אחד מהבאים: SQLite, Firebase, MySQL, או פעולות מתקדמות)</label>
+                    </div>
+                </div>
+
+                <h3 class="text-xl font-bold mt-6 mb-2">הרחבות גדולות (בחר לפחות אחת)</h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="flex items-center">
+                        <input type="checkbox" name="large_expansion" value="alarm-notification" class="rounded text-blue-600 focus:ring-blue-500">
+                        <label for="alarm-notification" class="mr-2 text-gray-700">AlarmManager + Notification</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" name="large_expansion" value="job-scheduler" class="rounded text-blue-600 focus:ring-blue-500">
+                        <label for="job-scheduler" class="mr-2 text-gray-700">Job Scheduler</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" name="large_expansion" value="internet-api" class="rounded text-blue-600 focus:ring-blue-500">
+                        <label for="internet-api" class="mr-2 text-gray-700">הורדת נתונים מ-API (Retrofit)</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" name="large_expansion" value="service" class="rounded text-blue-600 focus:ring-blue-500">
+                        <label for="service" class="mr-2 text-gray-700">Service (שירות)</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" name="large_expansion" value="activity-result-launcher" class="rounded text-blue-600 focus:ring-blue-500">
+                        <label for="activity-result-launcher" class="mr-2 text-gray-700">ActivityResultLauncher</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" name="large_expansion" value="content-provider" class="rounded text-blue-600 focus:ring-blue-500">
+                        <label for="content-provider" class="mr-2 text-gray-700">Content Provider</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" name="large_expansion" value="custom-animation" class="rounded text-blue-600 focus:ring-blue-500">
+                        <label for="custom-animation" class="mr-2 text-gray-700">אנימציה מותאמת אישית</label>
+                    </div>
+                </div>
+
+                <h3 class="text-xl font-bold mt-6 mb-2">הרחבות בינוניות (בחר לפחות אחת)</h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="flex items-center">
+                        <input type="checkbox" name="medium_expansion" value="fragment" class="rounded text-blue-600 focus:ring-blue-500">
+                        <label for="fragment" class="mr-2 text-gray-700">Fragment</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" name="medium_expansion" value="sensors" class="rounded text-blue-600 focus:ring-blue-500">
+                        <label for="sensors" class="mr-2 text-gray-700">Sensors (חיישנים)</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" name="medium_expansion" value="surface-view" class="rounded text-blue-600 focus:ring-blue-500">
+                        <label for="surface-view" class="mr-2 text-gray-700">SurfaceView</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" name="medium_expansion" value="custom-view" class="rounded text-blue-600 focus:ring-blue-500">
+                        <label for="custom-view" class="mr-2 text-gray-700">Custom View</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" name="medium_expansion" value="google-maps" class="rounded text-blue-600 focus:ring-blue-500">
+                        <label for="google-maps" class="mr-2 text-gray-700">Google Maps</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" name="medium_expansion" value="threads" class="rounded text-blue-600 focus:ring-blue-500">
+                        <label for="threads" class="mr-2 text-gray-700">Threads (חוטים)</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" name="medium_expansion" value="bluetooth" class="rounded text-blue-600 focus:ring-blue-500">
+                        <label for="bluetooth" class="mr-2 text-gray-700">Bluetooth</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" name="medium_expansion" value="ai-ml" class="rounded text-blue-600 focus:ring-blue-500">
+                        <label for="ai-ml" class="mr-2 text-gray-700">AI / ML (בינה מלאכותית)</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" name="medium_expansion" value="nfc" class="rounded text-blue-600 focus:ring-blue-500">
+                        <label for="nfc" class="mr-2 text-gray-700">NFC</label>
+                    </div>
+                </div>
+
+                <h3 class="text-xl font-bold mt-6 mb-2">הרחבות קטנות (בחר לפחות שתיים)</h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="flex items-center">
+                        <input type="checkbox" name="small_expansion" value="gps-location" class="rounded text-blue-600 focus:ring-blue-500">
+                        <label for="gps-location" class="mr-2 text-gray-700">מיקום GPS</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" name="small_expansion" value="broadcast-receiver" class="rounded text-blue-600 focus:ring-blue-500">
+                        <label for="broadcast-receiver" class="mr-2 text-gray-700">Broadcast Receiver</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" name="small_expansion" value="shared-preferences" class="rounded text-blue-600 focus:ring-blue-500">
+                        <label for="shared-preferences" class="mr-2 text-gray-700">Shared Preferences</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" name="small_expansion" value="camera-gallery-intent" class="rounded text-blue-600 focus:ring-blue-500">
+                        <label for="camera-gallery-intent" class="mr-2 text-gray-700">מצלמה / גלריה Intent</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" name="small_expansion" value="async-task" class="rounded text-blue-600 focus:ring-blue-500">
+                        <label for="async-task" class="mr-2 text-gray-700">AsyncTask</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" name="small_expansion" value="handler" class="rounded text-blue-600 focus:ring-blue-500">
+                        <label for="handler" class="mr-2 text-gray-700">Handler</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" name="small_expansion" value="countdown-timer" class="rounded text-blue-600 focus:ring-blue-500">
+                        <label for="countdown-timer" class="mr-2 text-gray-700">CountDownTimer</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" name="small_expansion" value="tts" class="rounded text-blue-600 focus:ring-blue-500">
+                        <label for="tts" class="mr-2 text-gray-700">TextToSpeech (TTS)</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" name="small_expansion" value="stt" class="rounded text-blue-600 focus:ring-blue-500">
+                        <label for="stt" class="mr-2 text-gray-700">SpeechToText</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" name="small_expansion" value="microphone" class="rounded text-blue-600 focus:ring-blue-500">
+                        <label for="microphone" class="mr-2 text-gray-700">הקלטת מיקרופון</label>
+                    </div>
+                </div>
+                
+                <div class="flex justify-center mt-8">
+                    <button type="button" id="check-requirements" class="bg-blue-600 text-white py-3 px-8 rounded-full shadow-lg hover:bg-blue-700 transition duration-300 font-bold text-lg">
+                        בדוק התאמה
+                    </button>
+                </div>
+            </form>
+
+            <div id="result-message" class="mt-6 p-4 rounded-xl hidden">
+                <p id="result-text" class="text-lg font-bold text-center"></p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Components Page -->
+    <div id="components-page" class="p-6 max-w-4xl mx-auto space-y-8 mt-10 w-full hidden">
+        <header class="text-center">
+            <button id="back-to-main-from-components" class="absolute top-4 right-4 bg-gray-300 hover:bg-gray-400 text-gray-800 p-2 rounded-full transition duration-300">
+                &times;
+            </button>
+            <h1 class="text-4xl font-bold text-blue-800 mb-2">הטמעה והבנה של מושגי מפתח</h1>
+            <p class="text-lg text-gray-600">
+                ה"יהלום" השני שלי מתמקד בהבטחת הבנה מעמיקה של המושגים העיקריים עליהם יישאלו התלמידים בבחינה.
+            </p>
+        </header>
+
+        <section class="bg-white p-6 rounded-2xl shadow-xl space-y-4">
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">רשימת הרכיבים:</h2>
+            <p class="text-gray-700 leading-relaxed">
+                לפי הנחיות משרד החינוך, עליך להשתמש לפחות בשני רכיבים מתוך הרשימה הבאה.
+                ההנחיות מחלקות את הרכיבים לאפליקציות שונות, אך ניתן להשתמש בכל רכיב בכל אפליקציה.
+                <br><br>
+                שימו לב! כל הרכיבים הבאים מחייבים קבלה של הרשאה מתאימה, אם נדרשת, כחלק מתהליך הפיתוח.
+            </p>
+        </section>
+
+        <div id="components-container" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Component cards will be inserted here by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Component Modal -->
+    <div id="component-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden">
+        <div class="relative top-20 mx-auto p-5 border w-11/12 md:w-3/4 lg:w-1/2 shadow-lg rounded-2xl bg-white">
+            <div class="flex justify-between items-center pb-3 border-b border-gray-200 mb-4">
+                <h2 id="modal-title" class="text-2xl font-bold text-blue-800"></h2>
+                <button id="modal-close" class="text-gray-500 hover:text-gray-700 text-3xl leading-none font-semibold">&times;</button>
+            </div>
+            <div id="modal-content" class="space-y-6">
+                <div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">הסבר כללי:</h3>
+                    <p id="modal-explanation" class="text-gray-700 leading-relaxed p-4 bg-gray-50 rounded-lg"></p>
+                </div>
+                
+                <div id="modal-dependencies-section">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">תלות (Dependencies):</h3>
+                    <pre id="modal-dependencies-code" class="text-sm bg-gray-100 p-3 rounded-lg text-left text-gray-800 overflow-auto text-wrap ltr"></pre>
+                </div>
+                
+                <div id="modal-permissions-section">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">הרשאות (Permissions):</h3>
+                    <pre id="modal-permissions-code" class="text-sm bg-gray-100 p-3 rounded-lg text-left text-gray-800 overflow-auto text-wrap ltr"></pre>
+                </div>
+                
+                <div id="modal-code-section">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">דוגמת קוד (Java):</h3>
+                    <pre><code id="modal-code-block" class="text-sm bg-gray-100 p-3 rounded-lg text-left text-gray-800 overflow-auto text-wrap ltr"></code></pre>
+                </div>
+                
+                <div id="modal-tips-section">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">טיפים לבחינה:</h3>
+                    <ul id="modal-tips-list" class="list-disc list-inside text-gray-700 p-4 bg-gray-50 rounded-lg space-y-2"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mainPage = document.getElementById('main-page');
+            const projectPage = document.getElementById('project-page');
+            const componentsPage = document.getElementById('components-page');
+            
+            const navProjectButton = document.getElementById('nav-project-diamond');
+            const navComponentsButton = document.getElementById('nav-components-diamond');
+            
+            const backToMainFromProject = document.getElementById('back-to-main-from-project');
+            const backToMainFromComponents = document.getElementById('back-to-main-from-components');
+
+            const componentsContainer = document.getElementById('components-container');
+            const modal = document.getElementById('component-modal');
+            const modalCloseButton = document.getElementById('modal-close');
+            const modalTitle = document.getElementById('modal-title');
+            const modalExplanation = document.getElementById('modal-explanation');
+            const modalDependenciesCode = document.getElementById('modal-dependencies-code');
+            const modalPermissionsCode = document.getElementById('modal-permissions-code');
+            const modalCodeBlock = document.getElementById('modal-code-block');
+            const modalTipsList = document.getElementById('modal-tips-list');
+            
+            const modalDependenciesSection = document.getElementById('modal-dependencies-section');
+            const modalPermissionsSection = document.getElementById('modal-permissions-section');
+            const modalCodeSection = document.getElementById('modal-code-section');
+            const modalTipsSection = document.getElementById('modal-tips-section');
+            
+            // Requirements checker elements
+            const checkRequirementsButton = document.getElementById('check-requirements');
+            const resultMessageDiv = document.getElementById('result-message');
+            const resultText = document.getElementById('result-text');
+            const dbCheckbox = document.getElementById('dbStorage');
+
+            const componentsData = {
+                'gps': {
+                    name: 'GPS',
+                    type: 'Location-Based',
+                    explanation: 'ה-GPS (מערכת מיקום גלובלית) היא מערכת ניווט מבוססת לוויינים המשמשת לקביעת מיקומו המדויק של מכשיר. באנדרואיד, משתמשים ב-LocationManager או ב-Google Play Services Location API כדי לגשת לנתוני מיקום. הוא משמש לעיתים קרובות עבור תכונות כמו הצגת מיקומו הנוכחי של המשתמש על מפה, מעקב אחר תנועה, או מתן שירותים מבוססי מיקום.',
+                    dependencies: 'implementation \'com.google.android.gms:play-services-location:21.0.1\'',
+                    permissions: '<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\\n<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />',
+                    code: `
+import com.google.android.gms.location.FusedLocationProviderClient;
+import com.google.android.gms.location.LocationServices;
+import android.content.pm.PackageManager;
+import androidx.core.app.ActivityCompat;
+import android.content.Context;
+import android.Manifest;
+import android.util.Log;
+
+public class GpsExample {
+    private FusedLocationProviderClient fusedLocationClient;
+
+    public void initializeGps(Context context) {
+        fusedLocationClient = LocationServices.getFusedLocationProviderClient(context);
+        if (ActivityCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            // Request permissions from the user
+            // In a real app, you would handle this with a callback
+            return;
+        }
+        fusedLocationClient.getLastLocation().addOnSuccessListener(location -> {
+            if (location != null) {
+                double latitude = location.getLatitude();
+                double longitude = location.getLongitude();
+                Log.d("GPS", "Latitude: " + latitude + ", Longitude: " + longitude);
+            }
+        });
+    }
+}
+                    `,
+                    tips: [
+                        'הסבירו את ההבדל בין ACCESS_FINE_LOCATION ו-ACCESS_COARSE_LOCATION.',
+                        'דעו כיצד לבקש הרשאות מהמשתמש בזמן ריצה (נדרש עבור אנדרואיד 6.0 ומעלה).',
+                        'היו מוכנים להסביר מדוע אתם משתמשים ב-AsyncTask או ב-Handler אם אתם ניגשים לנתוני מיקום בחוט רקע.'
+                    ]
+                },
+                'files': {
+                    name: 'קבצים',
+                    type: 'Storage',
+                    explanation: 'קבצים משמשים לאחסון נתונים באחסון הפנימי או החיצוני של המכשיר. אחסון פנימי הוא פרטי לאפליקציה וזמין תמיד. אחסון חיצוני יכול להיות משותף בין אפליקציות ולא תמיד זמין (למשל, אם המשתמש מסיר את כרטיס ה-SD).',
+                    dependencies: '',
+                    permissions: '<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />\\n<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />',
+                    code: `
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.FileInputStream;
+import java.io.IOException;
+import android.content.Context;
+
+public class FileExample {
+    public void saveToFile(Context context, String fileName, String data) {
+        try {
+            FileOutputStream fos = context.openFileOutput(fileName, Context.MODE_PRIVATE);
+            fos.write(data.getBytes());
+            fos.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public String readFromFile(Context context, String fileName) {
+        StringBuilder sb = new StringBuilder();
+        try {
+            FileInputStream fis = context.openFileInput(fileName);
+            int content;
+            while ((content = fis.read()) != -1) {
+                sb.append((char) content);
+            }
+            fis.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return sb.toString();
+    }
+}
+                    `,
+                    tips: [
+                        'הסבירו את ההבדל בין אחסון פנימי וחיצוני.',
+                        'דעו את ההבדל בין `openFileOutput` ו-`getExternalFilesDir`.',
+                        'היו מוכנים להראות כיצד אתם מטפלים ב-`IOException`.'
+                    ]
+                },
+                'sqlite': {
+                    name: 'SQLite',
+                    type: 'Storage',
+                    explanation: 'SQLite הוא בסיס נתונים יחסי קל משקל ומוטמע, שניתן להשתמש בו לאחסון נתונים מובנים בתוך אפליקציית אנדרואיד. הוא אידיאלי לאחסון נתונים מקומיים ופרטיים הדורשים מבנה מורכב יותר ממה שקבצים פשוטים או SharedPreferences יכולים להציע.',
+                    dependencies: '',
+                    permissions: '',
+                    code: `
+import android.content.Context;
+import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteOpenHelper;
+
+public class DatabaseHelper extends SQLiteOpenHelper {
+    public static final String DATABASE_NAME = "myApp.db";
+    public static final int DATABASE_VERSION = 1;
+    public static final String TABLE_NAME = "users";
+    public static final String COLUMN_ID = "id";
+    public static final String COLUMN_NAME = "name";
+
+    public DatabaseHelper(Context context) {
+        super(context, DATABASE_NAME, null, DATABASE_VERSION);
+    }
+
+    @Override
+    public void onCreate(SQLiteDatabase db) {
+        String CREATE_TABLE = "CREATE TABLE " + TABLE_NAME + " (" +
+                COLUMN_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                COLUMN_NAME + " TEXT)";
+        db.execSQL(CREATE_TABLE);
+    }
+
+    @Override
+    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_NAME);
+        onCreate(db);
+    }
+}
+                    `,
+                    tips: [
+                        'הסבירו את מטרת המחלקה `SQLiteOpenHelper`.',
+                        'דעו את ההבדל בין המתודות `onCreate` ו-`onUpgrade`.',
+                        'היו מוכנים להסביר כיצד להוסיף, לשלוף, לעדכן ולמחוק נתונים מבסיס הנתונים.'
+                    ]
+                },
+                'shared-preferences': {
+                    name: 'SharedPreferences',
+                    type: 'Storage',
+                    explanation: 'SharedPreferences היא דרך פשוטה לאחסון זוגות מפתח-ערך קטנים של טיפוסי נתונים פרימיטיביים (כמו boolean, int, float, long, ו-string). היא משמשת בדרך כלל עבור הגדרות והעדפות משתמש, כגון מעקב אחר ערכת הנושא המועדפת על המשתמש או ניקוד גבוה במשחק.',
+                    dependencies: '',
+                    permissions: '',
+                    code: `
+import android.content.Context;
+import android.content.SharedPreferences;
+
+public class SharedPreferencesExample {
+    public static final String PREFS_NAME = "MyPrefsFile";
+
+    public void saveName(Context context, String name) {
+        SharedPreferences sharedPref = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        SharedPreferences.Editor editor = sharedPref.edit();
+        editor.putString("user_name", name);
+        editor.apply();
+    }
+
+    public String loadName(Context context) {
+        SharedPreferences sharedPref = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        return sharedPref.getString("user_name", "Default User");
+    }
+}
+                    `,
+                    tips: [
+                        'הסבירו את מטרת `SharedPreferences.Editor`.',
+                        'דעו את ההבדל בין `commit()` ו-`apply()`.',
+                        'היו מוכנים להסביר מדוע זה לא מתאים לנתונים מורכבים.'
+                    ]
+                },
+                'internet': {
+                    name: 'אינטרנט',
+                    type: 'Communication',
+                    explanation: 'האינטרנט משמש לחיבור האפליקציה שלך לשירותים חיצוניים, APIs, ושרתים. זה מאפשר לך לשלוף נתונים בזמן אמת, לשלוח מידע, ולקיים אינטראקציה עם שירותי אינטרנט. שימושים נפוצים כוללים שליפת נתוני מזג אוויר, חדשות, או פרופילי משתמשים מבסיס נתונים מרוחק.',
+                    dependencies: '',
+                    permissions: '<uses-permission android:name="android.permission.INTERNET" />',
+                    code: `
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import android.util.Log;
+
+public class InternetExample {
+    public void fetchData(String urlString) {
+        try {
+            URL url = new URL(urlString);
+            HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+            conn.setRequestMethod("GET");
+
+            BufferedReader in = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+            String inputLine;
+            StringBuilder content = new StringBuilder();
+            while ((inputLine = in.readLine()) != null) {
+                content.append(inputLine);
+            }
+            in.close();
+            conn.disconnect();
+            
+            Log.d("Internet", "Data from server: " + content.toString());
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}
+                    `,
+                    tips: [
+                        'הסבירו מדוע פעולות רשת לא צריכות להתבצע בחוט הראשי (UI).',
+                        'דעו את ההבדל בין בקשות HTTP GET ו-POST.',
+                        'היו מוכנים להסביר כיצד לטפל בבלוק `try-catch` עבור חריגות רשת.'
+                    ]
+                },
+                'gallery-camera': {
+                    name: 'מצלמה/גלריה',
+                    type: 'Media',
+                    explanation: 'רכיב המצלמה/גלריה מאפשר לאפליקציה שלך לקיים אינטראקציה עם מצלמת המכשיר כדי לצלם תמונות חדשות או לגשת לגלריית התמונות של המשתמש כדי לבחור תמונות קיימות. זה חיוני עבור אפליקציות הדורשות תמונות שנוצרו על ידי משתמשים, כמו אפליקציות מדיה חברתית, תמונות פרופיל, או עורכי תמונות.',
+                    dependencies: '',
+                    permissions: '<uses-permission android:name="android.permission.CAMERA" />\\n<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />',
+                    code: `
+import android.content.Intent;
+import android.provider.MediaStore;
+import android.app.Activity;
+
+public class CameraGalleryExample {
+    public static final int REQUEST_IMAGE_CAPTURE = 1;
+    public static final int REQUEST_IMAGE_GALLERY = 2;
+
+    public void takePhoto(Activity activity) {
+        Intent takePictureIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+        if (takePictureIntent.resolveActivity(activity.getPackageManager()) != null) {
+            activity.startActivityForResult(takePictureIntent, REQUEST_IMAGE_CAPTURE);
+        }
+    }
+
+    public void selectFromGallery(Activity activity) {
+        Intent pickPhotoIntent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+        activity.startActivityForResult(pickPhotoIntent, REQUEST_IMAGE_GALLERY);
+    }
+}
+                    `,
+                    tips: [
+                        'הסבירו את מטרת `startActivityForResult` ו-`onActivityResult`.',
+                        'דעו כיצד לבקש הרשאות בזמן ריצה.',
+                        'היו מוכנים לטפל בנתוני התמונה המוחזרים.'
+                    ]
+                },
+                'audio': {
+                    name: 'אודיו',
+                    type: 'Media',
+                    explanation: 'רכיב האודיו מאפשר לאפליקציה שלך לנגן קבצי קול או להקליט אודיו. הוא משמש בנגני מדיה, מקליטי קול ומשחקים. ניתן לנגן קבצי אודיו מקומיים המצורפים לאפליקציה שלך או להזרים אודיו מהאינטרנט.',
+                    dependencies: '',
+                    permissions: '<uses-permission android:name="android.permission.RECORD_AUDIO" />',
+                    code: `
+import android.media.MediaPlayer;
+import android.media.MediaRecorder;
+import java.io.IOException;
+import android.content.Context;
+
+public class AudioExample {
+    private MediaPlayer mediaPlayer;
+    private MediaRecorder mediaRecorder;
+
+    public void playAudio(Context context, int rawResourceId) {
+        mediaPlayer = MediaPlayer.create(context, rawResourceId);
+        mediaPlayer.start();
+    }
+
+    public void startRecording(String filePath) {
+        mediaRecorder = new MediaRecorder();
+        mediaRecorder.setAudioSource(MediaRecorder.AudioSource.MIC);
+        mediaRecorder.setOutputFormat(MediaRecorder.OutputFormat.THREE_GPP);
+        mediaRecorder.setOutputFile(filePath);
+        mediaRecorder.setAudioEncoder(MediaRecorder.AudioEncoder.AMR_NB);
+        try {
+            mediaRecorder.prepare();
+            mediaRecorder.start();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}
+                    `,
+                    tips: [
+                        'הסבירו את ההבדל בין `MediaPlayer` ו-`MediaRecorder`.',
+                        'דעו כיצד לטפל במחזור החיים של נגינת אודיו והקלטה (התחלה, עצירה, שחרור).',
+                        'היו מוכנים להסביר כיצד לטפל בהרשאות להקלטת אודיו.'
+                    ]
+                },
+                'notifications': {
+                    name: 'הודעות',
+                    type: 'Communication',
+                    explanation: 'הודעות הן דרך לתקשר עם המשתמש גם כאשר האפליקציה שלך אינה בקדמת המסך. ניתן להשתמש בהן כדי ליידע את המשתמש על הודעות חדשות, אירועים קרובים, או עדכונים חשובים אחרים. הודעות הן חלק מרכזי ביצירת חווית משתמש טובה.',
+                    dependencies: 'implementation \'androidx.core:core-ktx:1.9.0\'',
+                    permissions: '',
+                    code: `
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.os.Build;
+import androidx.core.app.NotificationCompat;
+import android.content.Context;
+import com.example.yourprojectname.R; // replace with your R file
+
+public class NotificationExample {
+    public static final String CHANNEL_ID = "MyChannel";
+
+    public void createNotificationChannel(Context context) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            CharSequence name = "My Channel";
+            String description = "Channel for my app notifications";
+            int importance = NotificationManager.IMPORTANCE_DEFAULT;
+            NotificationChannel channel = new NotificationChannel(CHANNEL_ID, name, importance);
+            channel.setDescription(description);
+            NotificationManager notificationManager = context.getSystemService(NotificationManager.class);
+            notificationManager.createNotificationChannel(channel);
+        }
+    }
+
+    public void showNotification(Context context) {
+        NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_ID)
+                .setSmallIcon(R.drawable.ic_launcher_foreground)
+                .setContentTitle("My Notification")
+                .setContentText("This is a simple notification.")
+                .setPriority(NotificationCompat.PRIORITY_DEFAULT);
+
+        NotificationManager notificationManager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+        notificationManager.notify(1, builder.build());
+    }
+}
+                    `,
+                    tips: [
+                        'הסבירו את המושג `NotificationChannel` (נדרש עבור אנדרואיד 8.0 ומעלה).',
+                        'דעו את החלקים השונים של הודעה (אייקון, כותרת, תוכן).',
+                        'היו מוכנים להסביר כיצד לטפל באינטראקציה של המשתמש עם הודעה.'
+                    ]
+                },
+                'layouts': {
+                    name: 'Layouts',
+                    type: 'UI',
+                    explanation: 'פריסות משמשות לארגון ומיקום אלמנטים של ממשק משתמש (Views ו-ViewGroups) על המסך. פריסות שונות מציעות דרכים שונות לסדר אלמנטים, כגון סידור ליניארי (LinearLayout), מיקום יחסי (RelativeLayout), ומבנים גמישים דמויי רשת (ConstraintLayout).',
+                    dependencies: 'implementation \'androidx.constraintlayout:constraintlayout:2.1.4\'',
+                    permissions: '',
+                    code: `
+// Example of a LinearLayout in XML
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Hello, World!" />
+
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Click Me" />
+        
+</LinearLayout>
+                    `,
+                    tips: [
+                        'הסבירו את ההבדלים בין LinearLayout, RelativeLayout, ו-ConstraintLayout.',
+                        'דעו מתי להשתמש ב-`match_parent`, `wrap_content`, וממדים קבועים (dp).',
+                        'היו מוכנים להסביר את חשיבותה של פריסה מעוצבת היטב עבור גדלי מסך שונים.'
+                    ]
+                },
+                'alarm-notification': {
+                    name: 'AlarmManager + Notification',
+                    type: 'Scheduling',
+                    explanation: 'AlarmManager מאפשר לך לתזמן פעולות באפליקציה שלך שיקרו בזמנים מסוימים, גם כאשר האפליקציה אינה פועלת. בשילוב עם Notification, זהו רכיב חיוני להצגת תזכורות או התראות מתוזמנות למשתמש, כמו באפליקציות שעון מעורר או יומן.',
+                    dependencies: 'implementation \'androidx.core:core-ktx:1.9.0\'',
+                    permissions: '<uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />',
+                    code: `
+import android.app.AlarmManager;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.content.Intent;
+import java.util.Calendar;
+
+public class AlarmExample {
+    public void setAlarm(Context context, int hour, int minute) {
+        AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+        Intent intent = new Intent(context, AlarmReceiver.class);
+        PendingIntent pendingIntent = PendingIntent.getBroadcast(context, 0, intent, PendingIntent.FLAG_IMMUTABLE);
+
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTimeInMillis(System.currentTimeMillis());
+        calendar.set(Calendar.HOUR_OF_DAY, hour);
+        calendar.set(Calendar.MINUTE, minute);
+        calendar.set(Calendar.SECOND, 0);
+
+        if (alarmManager != null) {
+            alarmManager.setExact(AlarmManager.RTC_WAKEUP, calendar.getTimeInMillis(), pendingIntent);
+        }
+    }
+}
+                    `,
+                    tips: [
+                        'הסבירו את התפקיד של AlarmManager.',
+                        'הסבירו מהו PendingIntent ומה תפקידו.',
+                        'היו מוכנים להסביר את ההבדל בין `set` לבין `setExact`.'
+                    ]
+                },
+                'job-scheduler': {
+                    name: 'Job Scheduler',
+                    type: 'Scheduling',
+                    explanation: 'Job Scheduler הוא API מערכת המאפשר לתזמן עבודות רקע בצורה יעילה. בניגוד ל-AlarmManager שמפעיל פעולות בזמנים מדויקים, Job Scheduler מתזמן אותן בהתבסס על תנאים מסוימים, כמו חיבור לרשת, מצב טעינה, או מצב המסך. זה חיוני עבור פעולות שדורשות תקשורת עם הרשת או בסיס נתונים מרוחק, ומאפשר חיסכון באנרגיה.',
+                    dependencies: '',
+                    permissions: '',
+                    code: `
+import android.app.job.JobInfo;
+import android.app.job.JobScheduler;
+import android.content.ComponentName;
+import android.content.Context;
+
+public class MyJobScheduler {
+    public void scheduleJob(Context context) {
+        ComponentName serviceComponent = new ComponentName(context, MyJobService.class);
+        JobInfo.Builder builder = new JobInfo.Builder(0, serviceComponent);
+        builder.setRequiredNetworkType(JobInfo.NETWORK_TYPE_UNMETERED); // Job requires unmetered network
+        builder.setPersisted(true); // Job remains scheduled across device reboots
+
+        JobScheduler jobScheduler = (JobScheduler) context.getSystemService(Context.JOB_SCHEDULER_SERVICE);
+        jobScheduler.schedule(builder.build());
+    }
+}
+                    `,
+                    tips: [
+                        'הסבירו מתי כדאי להשתמש ב-Job Scheduler ומתי ב-AlarmManager.',
+                        'דעו להסביר את התנאים השונים בהם ניתן להשתמש לתזמון עבודה, כמו `setRequiredNetworkType` ו-`setRequiresCharging`.',
+                        'היו מוכנים להסביר את ההבדל בין `JobService` לבין `Service` רגיל.'
+                    ]
+                },
+                'internet-api': {
+                    name: 'הורדת נתונים מ-API',
+                    type: 'Communication',
+                    explanation: 'הורדת נתונים מ-API חיצוני מאפשרת לאפליקציה שלך להתחבר לשירותי רשת ולקבל נתונים עדכניים בזמן אמת. רכיב זה חיוני עבור אפליקציות שדורשות מידע דינמי, כמו אפליקציות חדשות, מזג אוויר, או מסחר אלקטרוני. Retrofit היא ספרייה פופולרית המפשטת את תהליך התקשורת עם שירותי רשת.',
+                    dependencies: 'implementation \'com.squareup.retrofit2:retrofit:2.9.0\'\\nimplementation \'com.squareup.retrofit2:converter-gson:2.9.0\'',
+                    permissions: '<uses-permission android:name="android.permission.INTERNET" />',
+                    code: `
+import retrofit2.Call;
+import retrofit2.http.GET;
+import java.util.List;
+
+public interface ApiService {
+    @GET("data")
+    Call<List<MyDataModel>> getData();
+}
+
+// Retrofit instance creation
+// Retrofit retrofit = new Retrofit.Builder()
+//     .baseUrl("https://api.example.com/")
+//     .addConverterFactory(GsonConverterFactory.create())
+//     .build();
+// ApiService apiService = retrofit.create(ApiService.class);
+// Call<List<MyDataModel>> call = apiService.getData();
+                    `,
+                    tips: [
+                        'הסבירו את המושגים של Retrofit: Base URL, Endpoints ו-Call.',
+                        'דעו כיצד לטפל בתגובה מהשרת באופן אסינכרוני (Async).',
+                        'היו מוכנים להסביר את תפקיד ה-JSON Conversion.'
+                    ]
+                },
+                'service': {
+                    name: 'Service',
+                    type: 'Background Processing',
+                    explanation: 'Service הוא רכיב המאפשר לאפליקציה לבצע פעולות ארוכות טווח ברקע, מבלי שיהיה לה ממשק משתמש גלוי. הוא אידיאלי עבור פעולות כמו הורדת קבצים גדולים, נגינת מוזיקה ברקע, או עדכון נתונים משרת במרווחי זמן קבועים.',
+                    dependencies: '',
+                    permissions: '',
+                    code: `
+import android.app.Service;
+import android.content.Intent;
+import android.os.IBinder;
+import android.util.Log;
+
+public class MyBackgroundService extends Service {
+    @Override
+    public int onStartCommand(Intent intent, int flags, int startId) {
+        Log.d("Service", "Service started");
+        // Start a background task
+        return START_STICKY;
+    }
+
+    @Override
+    public IBinder onBind(Intent intent) {
+        return null;
+    }
+
+    @Override
+    public void onDestroy() {
+        super.onDestroy();
+        Log.d("Service", "Service stopped");
+    }
+}
+                    `,
+                    tips: [
+                        'הסבירו את ההבדל בין `Service` לבין `IntentService`.',
+                        'דעו את מחזור החיים של ה-Service: `onCreate`, `onStartCommand`, `onDestroy`.',
+                        'היו מוכנים להסביר מתי להשתמש ב-`START_STICKY` ומתי ב-`START_NOT_STICKY`.'
+                    ]
+                },
+                'activity-result-launcher': {
+                    name: 'ActivityResultLauncher',
+                    type: 'Navigation',
+                    explanation: 'ActivityResultLauncher הוא הדרך המודרנית והמומלצת לטפל בפעולות הדורשות תוצאה מ-Activity אחר. הוא מחליף את `startActivityForResult` המיושן ומאפשר קוד נקי וקריא יותר, תוך טיפול אוטומטי במצבים כמו שינוי קונפיגורציה (למשל סיבוב מסך).',
+                    dependencies: 'implementation \'androidx.activity:activity-ktx:1.8.2\'\\nimplementation \'androidx.fragment:fragment-ktx:1.6.2\'',
+                    permissions: '',
+                    code: `
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import android.content.Intent;
+import android.os.Bundle;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MyActivity extends AppCompatActivity {
+    private ActivityResultLauncher<Intent> someActivityResultLauncher;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        someActivityResultLauncher = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(),
+            result -> {
+                if (result.getResultCode() == Activity.RESULT_OK) {
+                    Intent data = result.getData();
+                    // Handle the data from the other Activity
+                }
+            }
+        );
+    }
+    
+    private void openOtherActivity() {
+        Intent intent = new Intent(this, OtherActivity.class);
+        someActivityResultLauncher.launch(intent);
+    }
+}
+                    `,
+                    tips: [
+                        'הסבירו מדוע ActivityResultLauncher עדיף על `startActivityForResult`.',
+                        'דעו כיצד ליצור את ה-Launcher וכיצד להשתמש בו.',
+                        'היו מוכנים להסביר את היתרונות של שימוש ב-Callbacks במקום בשיטות מיושנות.'
+                    ]
+                },
+                'content-provider': {
+                    name: 'Content Provider',
+                    type: 'Storage',
+                    explanation: 'Content Provider הוא רכיב המאפשר לאפליקציה שלך לשתף נתונים עם אפליקציות אחרות בצורה מאובטחת ומסודרת. הוא משמש כמעטפת מעל בסיס נתונים פנימי או קבצים, ומאפשר לאפליקציות אחרות לשלוף ולעדכן נתונים מבלי לדעת את המבנה הפנימי של האחסון שלך. ',
+                    dependencies: '',
+                    permissions: '<uses-permission android:name="android.permission.READ_CONTACTS" />',
+                    code: `
+import android.content.ContentProvider;
+import android.content.ContentValues;
+import android.database.Cursor;
+import android.net.Uri;
+import androidx.annotation.NonNull;
+
+public class MyContentProvider extends ContentProvider {
+    @Override
+    public boolean onCreate() {
+        // Initialize your database here
+        return true;
+    }
+
+    @Override
+    public Cursor query(@NonNull Uri uri, String[] projection, String selection, String[] selectionArgs, String sortOrder) {
+        // Implement the query logic
+        return null;
+    }
+
+    @Override
+    public Uri insert(@NonNull Uri uri, ContentValues values) {
+        // Implement the insert logic
+        return null;
+    }
+
+    // Other methods: update, delete, getType
+}
+                    `,
+                    tips: [
+                        'הסבירו מהי המטרה העיקרית של Content Provider.',
+                        'דעו כיצד להגדיר הרשאות מתאימות במניפסט כדי לאפשר גישה ל-Content Provider.',
+                        'היו מוכנים להסביר את תפקיד ה-Uri וה-Content Resolver.'
+                    ]
+                },
+                'custom-animation': {
+                    name: 'אנימציה מותאמת אישית',
+                    type: 'UI',
+                    explanation: 'אנימציה מותאמת אישית מאפשרת לך ליצור אפקטים ויזואליים ייחודיים באפליקציה שלך. במקום להשתמש באנימציות מובנות, תוכל להגדיר אנימציות משלך באמצעות XML או קוד Java/Kotlin כדי להעניק חווית משתמש עשירה ודינמית.',
+                    dependencies: '',
+                    permissions: '',
+                    code: `
+// Example of an AlphaAnimation in Java
+import android.view.animation.AlphaAnimation;
+import android.view.animation.Animation;
+import android.widget.TextView;
+import android.content.Context;
+
+public class CustomAnimationExample {
+    public void startFadeAnimation(TextView textView, Context context) {
+        AlphaAnimation fadeOut = new AlphaAnimation(1.0f, 0.0f);
+        fadeOut.setDuration(1000);
+        fadeOut.setAnimationListener(new Animation.AnimationListener() {
+            @Override
+            public void onAnimationStart(Animation animation) {}
+            @Override
+            public void onAnimationEnd(Animation animation) {
+                textView.setVisibility(View.GONE);
+            }
+            @Override
+            public void onAnimationRepeat(Animation animation) {}
+        });
+        textView.startAnimation(fadeOut);
+    }
+}
+                    `,
+                    tips: [
+                        'הסבירו את ההבדל בין Frame Animation, Tween Animation ו-Property Animation.',
+                        'היו מוכנים להסביר את התפקיד של `AnimationListener`.',
+                        'דעו כיצד להפעיל אנימציה על Views שונים.'
+                    ]
+                },
+                'fragment': {
+                    name: 'Fragment',
+                    type: 'UI',
+                    explanation: 'Fragment הוא רכיב התנהגות או חלק מממשק המשתמש בתוך Activity. הוא מאפשר לחלק את ממשק המשתמש למודולים שניתן לשימוש חוזר, ובכך להקל על יצירת עיצובים שמתאימים למגוון גדלי מסך וצורות. לדוגמה, טאבלט יכול להציג מספר Fragments על מסך אחד, בעוד סמארטפון יציג אותם בנפרד.',
+                    dependencies: 'implementation \'androidx.fragment:fragment-ktx:1.6.2\'',
+                    permissions: '',
+                    code: `
+import android.os.Bundle;
+import androidx.fragment.app.Fragment;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+
+public class MyFragment extends Fragment {
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        // Inflate the layout for this fragment
+        return inflater.inflate(R.layout.fragment_my_fragment, container, false);
+    }
+}
+                    `,
+                    tips: [
+                        'הסבירו את מחזור החיים של Fragment וההבדל בינו לבין מחזור החיים של Activity.',
+                        'דעו כיצד להוסיף, להסיר ולהחליף Fragments באופן דינמי.',
+                        'היו מוכנים להסביר כיצד Fragments מתקשרים עם ה-Activity שלהם.'
+                    ]
+                },
+                'sensors': {
+                    name: 'Sensors (חיישנים)',
+                    type: 'Hardware',
+                    explanation: 'חיישנים מאפשרים לאפליקציה שלך לקיים אינטראקציה עם החומרה של המכשיר כדי לזהות שינויים בסביבה הפיזית שלו. לדוגמה, חיישן התאוצה (Accelerometer) מזהה תנועה וטלטול, וחיישן התאורה (Light Sensor) מזהה את עוצמת האור. שימוש בחיישנים יכול לשפר את חווית המשתמש על ידי הוספת אינטראקציות ייחודיות.',
+                    dependencies: '',
+                    permissions: '',
+                    code: `
+import android.content.Context;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import android.util.Log;
+
+public class SensorExample implements SensorEventListener {
+    private SensorManager sensorManager;
+    private Sensor accelerometer;
+
+    public void initializeSensor(Context context) {
+        sensorManager = (SensorManager) context.getSystemService(Context.SENSOR_SERVICE);
+        if (sensorManager != null) {
+            accelerometer = sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
+            if (accelerometer != null) {
+                sensorManager.registerListener(this, accelerometer, SensorManager.SENSOR_DELAY_NORMAL);
+            }
+        }
+    }
+
+    @Override
+    public void onSensorChanged(SensorEvent event) {
+        float x = event.values[0];
+        float y = event.values[1];
+        float z = event.values[2];
+        Log.d("Sensor", "X: " + x + ", Y: " + y + ", Z: " + z);
+    }
+
+    @Override
+    public void onAccuracyChanged(Sensor sensor, int accuracy) {}
+}
+                    `,
+                    tips: [
+                        'הסבירו את מחזור החיים של חיישנים (`registerListener` ו-`unregisterListener`).',
+                        'דעו כיצד לטפל בנתונים המגיעים מהחיישנים.',
+                        'היו מוכנים להסביר את ההבדל בין סוגי חיישנים שונים (כגון accelerometer, gyroscope, light sensor).'
+                    ]
+                },
+                'surface-view': {
+                    name: 'SurfaceView',
+                    type: 'UI',
+                    explanation: 'SurfaceView הוא רכיב View המיועד לציור מותאם אישית. בניגוד ל-View רגיל, הוא מספק "משטח" (Surface) נפרד שעליו ניתן לצייר מחוץ לחוט הראשי (UI thread). הוא אידיאלי עבור אנימציות מורכבות, גרפיקה מותאמת אישית ומשחקים.',
+                    dependencies: '',
+                    permissions: '',
+                    code: `
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.view.SurfaceHolder;
+import android.view.SurfaceView;
+
+public class MySurfaceView extends SurfaceView implements SurfaceHolder.Callback {
+    private SurfaceHolder holder;
+    private Paint paint;
+    
+    public MySurfaceView(Context context) {
+        super(context);
+        holder = getHolder();
+        holder.addCallback(this);
+        paint = new Paint();
+        paint.setColor(Color.RED);
+    }
+    
+    @Override
+    public void surfaceCreated(SurfaceHolder holder) {
+        Canvas canvas = holder.lockCanvas();
+        if (canvas != null) {
+            canvas.drawColor(Color.BLUE);
+            canvas.drawCircle(100, 100, 50, paint);
+            holder.unlockCanvasAndPost(canvas);
+        }
+    }
+    
+    @Override
+    public void surfaceChanged(SurfaceHolder holder, int format, int width, int height) {}
+    
+    @Override
+    public void surfaceDestroyed(SurfaceHolder holder) {}
+}
+                    `,
+                    tips: [
+                        'הסבירו מדוע SurfaceView עדיף על View רגיל לציור מתמשך.',
+                        'דעו את מחזור החיים של SurfaceView: `surfaceCreated`, `surfaceChanged`, `surfaceDestroyed`.',
+                        'היו מוכנים להסביר את התפקיד של `Canvas` ו-`Paint`.'
+                    ]
+                },
+                'custom-view': {
+                    name: 'Custom View',
+                    type: 'UI',
+                    explanation: 'Custom View הוא רכיב ממשק משתמש מותאם אישית שאתה יוצר מאפס או על ידי הרחבת View קיים. זה מאפשר לך ליצור רכיבי UI ייחודיים שלא קיימים בספריות הסטנדרטיות של אנדרואיד, כמו גרף עמודות אינטראקטיבי או כפתור עם אפקט ויזואלי מיוחד. ',
+                    dependencies: '',
+                    permissions: '',
+                    code: `
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.util.AttributeSet;
+import android.view.View;
+
+public class CircleView extends View {
+    private Paint paint;
+    
+    public CircleView(Context context, AttributeSet attrs) {
+        super(context, attrs);
+        paint = new Paint();
+        paint.setColor(Color.GREEN);
+    }
+    
+    @Override
+    protected void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        int x = getWidth() / 2;
+        int y = getHeight() / 2;
+        int radius = Math.min(x, y);
+        canvas.drawCircle(x, y, radius, paint);
+    }
+}
+                    `,
+                    tips: [
+                        'הסבירו את התפקיד של מתודת `onDraw`.',
+                        'דעו כיצד להוסיף Custom View לקובץ XML של פריסה.',
+                        'היו מוכנים להסביר כיצד להוסיף תכונות מותאמות אישית לרכיב באמצעות Attributes.'
+                    ]
+                },
+                'google-maps': {
+                    name: 'Google Maps',
+                    type: 'Location-Based',
+                    explanation: 'רכיב המפות של גוגל מאפשר לך להציג מפות אינטראקטיביות באפליקציה שלך. הוא חיוני עבור אפליקציות ניווט, שירותים מבוססי מיקום או כל אפליקציה הדורשת הצגה ויזואלית של נתונים גיאוגרפיים. ',
+                    dependencies: 'implementation \'com.google.android.gms:play-services-maps:18.2.0\'',
+                    permissions: '<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />',
+                    code: `
+import androidx.fragment.app.FragmentActivity;
+import com.google.android.gms.maps.GoogleMap;
+import com.google.android.gms.maps.OnMapReadyCallback;
+import com.google.android.gms.maps.SupportMapFragment;
+
+public class MapsActivity extends FragmentActivity implements OnMapReadyCallback {
+    private GoogleMap mMap;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_maps);
+        SupportMapFragment mapFragment = (SupportMapFragment) getSupportFragmentManager().findFragmentById(R.id.map);
+        if (mapFragment != null) {
+            mapFragment.getMapAsync(this);
+        }
+    }
+    
+    @Override
+    public void onMapReady(GoogleMap googleMap) {
+        mMap = googleMap;
+        // Add a marker in a specific location and move the camera
+        // LatLng sydney = new LatLng(-34, 151);
+        // mMap.addMarker(new MarkerOptions().position(sydney).title("Marker in Sydney"));
+        // mMap.moveCamera(CameraUpdateFactory.newLatLng(sydney));
+    }
+}
+                    `,
+                    tips: [
+                        'הסבירו את תפקיד ה-`SupportMapFragment` וה-`OnMapReadyCallback`.',
+                        'דעו כיצד להוסיף סימנים (Markers), פוליגונים (Polygons) וקווים (Lines) למפה.',
+                        'היו מוכנים להסביר כיצד להציג את המיקום הנוכחי של המשתמש על המפה.'
+                    ]
+                },
+                'threads': {
+                    name: 'Threads (חוטים)',
+                    type: 'Background Processing',
+                    explanation: 'Threads (חוטים) מאפשרים לך לבצע פעולות ארוכות או כבדות מבלי לחסום את ממשק המשתמש (UI). הפעלה של פעולות כאלה על חוט ראשי עלולה לגרום לאפליקציה להיתקע (ANR). שימוש בחוטים נפרדים מבטיח שהאפליקציה תישאר רספונסיבית וחווית המשתמש תהיה חלקה.',
+                    dependencies: '',
+                    permissions: '',
+                    code: `
+import android.os.Handler;
+import android.os.Looper;
+import android.util.Log;
+
+public class ThreadExample {
+    public void startBackgroundTask() {
+        new Thread(() -> {
+            // This code runs on a background thread
+            Log.d("Thread", "Background task started");
+            try {
+                Thread.sleep(5000); // Simulate a long-running task
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+            Log.d("Thread", "Background task finished");
+
+            // Post result to UI thread using Handler
+            new Handler(Looper.getMainLooper()).post(() -> {
+                Log.d("Thread", "Updating UI from background thread");
+            });
+        }).start();
+    }
+}
+                    `,
+                    tips: [
+                        'הסבירו את הבעיה של `Application Not Responding` (ANR) וכיצד Thread פותר אותה.',
+                        'דעו כיצד להעביר נתונים בין חוט רקע לחוט הראשי.',
+                        'היו מוכנים להסביר את ההבדל בין `Runnable` לבין `Thread`.'
+                    ]
+                },
+                'bluetooth': {
+                    name: 'Bluetooth',
+                    type: 'Communication',
+                    explanation: 'רכיב הבלוטות\' מאפשר לאפליקציה שלך לתקשר באופן אלחוטי עם מכשירים אחרים כמו אוזניות, רמקולים, או מכשירים חכמים. זהו רכיב חיוני עבור אפליקציות הדורשות חיבור קרוב למכשיר אחר. ',
+                    dependencies: '',
+                    permissions: '<uses-permission android:name="android.permission.BLUETOOTH" />\\n<uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />\\n<uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />\\n<uses-permission android:name="android.permission.BLUETOOTH_SCAN" />',
+                    code: `
+import android.bluetooth.BluetoothAdapter;
+import android.bluetooth.BluetoothDevice;
+import android.content.Context;
+import android.content.Intent;
+import android.widget.Toast;
+
+public class BluetoothExample {
+    private final BluetoothAdapter bluetoothAdapter = BluetoothAdapter.getDefaultAdapter();
+    
+    public void enableBluetooth(Context context) {
+        if (bluetoothAdapter == null) {
+            Toast.makeText(context, "Bluetooth not supported on this device", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if (!bluetoothAdapter.isEnabled()) {
+            Intent enableBtIntent = new Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE);
+            // startActivity(enableBtIntent); // For an Activity
+        }
+    }
+    
+    public void findPairedDevices() {
+        // Example to get paired devices
+        // Set<BluetoothDevice> pairedDevices = bluetoothAdapter.getBondedDevices();
+        // if (pairedDevices.size() > 0) {
+        //     for (BluetoothDevice device : pairedDevices) {
+        //         // Handle each device
+        //     }
+        // }
+    }
+}
+                    `,
+                    tips: [
+                        'הסבירו את ההבדל בין הרשאות בלוטות\' שונות.',
+                        'דעו את מחזור החיים של חיבור בלוטות\' (סריקה, חיבור, העברת נתונים).',
+                        'היו מוכנים להסביר כיצד לטפל בחיבור למכשירים אחרים.'
+                    ]
+                },
+                'ai-ml': {
+                    name: 'AI / ML (בינה מלאכותית)',
+                    type: 'Intelligence',
+                    explanation: 'AI/ML באנדרואיד מאפשר לך להטמיע מודלים של למידת מכונה ישירות באפליקציה שלך, ללא צורך בחיבור לרשת. זה חיוני עבור משימות כמו זיהוי אובייקטים, זיהוי פנים, או זיהוי תמונות. ML Kit של גוגל מספק סט כלים קל לשימוש עבור משימות כאלה.',
+                    dependencies: 'implementation \'com.google.mlkit:face-detection:16.1.6\'',
+                    permissions: '',
+                    code: `
+import com.google.mlkit.vision.face.FaceDetection;
+import com.google.mlkit.vision.face.FaceDetector;
+import com.google.mlkit.vision.face.FaceDetectorOptions;
+import android.util.Log;
+
+public class FaceDetectionExample {
+    public void initializeFaceDetector() {
+        FaceDetectorOptions options = new FaceDetectorOptions.Builder()
+                .setPerformanceMode(FaceDetectorOptions.PERFORMANCE_MODE_FAST)
+                .setContourMode(FaceDetectorOptions.CONTOUR_MODE_ALL)
+                .build();
+        FaceDetector detector = FaceDetection.getClient(options);
+        Log.d("ML", "Face detector initialized");
+    }
+}
+                    `,
+                    tips: [
+                        'הסבירו את היתרונות של שימוש ב-ML Kit או ספריית ML אחרת באנדרואיד.',
+                        'היו מוכנים להסביר את ההבדל בין עיבוד מקוון (On-device) לעיבוד בענן (Cloud-based).',
+                        'דעו כיצד להשתמש במודל מוכן (Pre-trained) או במודל מותאם אישית (Custom).'
+                    ]
+                },
+                'nfc': {
+                    name: 'NFC',
+                    type: 'Communication',
+                    explanation: 'NFC (Near-Field Communication) מאפשר לאפליקציה שלך לתקשר עם מכשירים אחרים או עם תגים אלקטרוניים במרחק קצר מאוד. רכיב זה חיוני עבור תשלומים ניידים, שיתוף נתונים מהיר, או אפליקציות זיהוי. ',
+                    dependencies: '',
+                    permissions: '<uses-permission android:name="android.permission.NFC" />',
+                    code: `
+import android.nfc.NfcAdapter;
+import android.nfc.NfcManager;
+import android.content.Context;
+import android.widget.Toast;
+
+public class NfcExample {
+    public void checkNfcAvailability(Context context) {
+        NfcManager nfcManager = (NfcManager) context.getSystemService(Context.NFC_SERVICE);
+        NfcAdapter nfcAdapter = nfcManager.getDefaultAdapter();
+        if (nfcAdapter == null) {
+            Toast.makeText(context, "NFC not supported on this device", Toast.LENGTH_SHORT).show();
+        } else if (!nfcAdapter.isEnabled()) {
+            Toast.makeText(context, "NFC is not enabled", Toast.LENGTH_SHORT).show();
+        } else {
+            Toast.makeText(context, "NFC is available and enabled", Toast.LENGTH_SHORT).show();
+        }
+    }
+}
+                    `,
+                    tips: [
+                        'הסבירו את ההבדל בין NFC Reader לבין NFC Writer.',
+                        'היו מוכנים להסביר את התפקיד של `NdefMessage` ו-`NdefRecord`.',
+                        'דעו כיצד לטפל בנתונים המתקבלים מתג NFC.'
+                    ]
+                },
+                'broadcast-receiver': {
+                    name: 'Broadcast Receiver',
+                    type: 'Background Processing',
+                    explanation: 'Broadcast Receiver הוא רכיב שמאפשר לאפליקציה להגיב לאירועים שונים במערכת, כמו מצב סוללה חלש, שינוי חיבור לרשת, או קבלת SMS. הוא יכול להגיב גם כאשר האפליקציה אינה פועלת. הוא חיוני עבור משימות שצריכות להיות מופעלות על ידי אירועים חיצוניים.',
+                    dependencies: '',
+                    permissions: '',
+                    code: `
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.util.Log;
+
+public class MyBroadcastReceiver extends BroadcastReceiver {
+    @Override
+    public void onReceive(Context context, Intent intent) {
+        if (Intent.ACTION_BOOT_COMPLETED.equals(intent.getAction())) {
+            Log.d("Broadcast", "Device has rebooted, starting my service...");
+            // Start a service or perform another task
+        }
+    }
+}
+                    `,
+                    tips: [
+                        'הסבירו מהו `Broadcast` ומה תפקידו של `Broadcast Receiver`.',
+                        'דעו כיצד לרשום `Broadcast Receiver` במניפסט או באופן דינמי בקוד.',
+                        'היו מוכנים להסביר את ההבדל בין Broadcast רגיל לבין Local Broadcast.'
+                    ]
+                },
+                'async-task': {
+                    name: 'AsyncTask',
+                    type: 'Background Processing',
+                    explanation: 'AsyncTask מאפשר לבצע פעולות ארוכות טווח בחוט רקע, ולפרסם את התוצאות בחוט הראשי. הוא פשוט יחסית לשימוש ומיועד למשימות קצרות ובינוניות. ',
+                    dependencies: '',
+                    permissions: '',
+                    code: `
+import android.os.AsyncTask;
+import android.util.Log;
+
+public class MyAsyncTask extends AsyncTask<String, Integer, Long> {
+    @Override
+    protected Long doInBackground(String... params) {
+        // Runs on a background thread
+        Log.d("AsyncTask", "Executing background task with: " + params[0]);
+        // Do some long running operation...
+        return 1L;
+    }
+
+    @Override
+    protected void onProgressUpdate(Integer... progress) {
+        // Runs on the UI thread
+    }
+
+    @Override
+    protected void onPostExecute(Long result) {
+        // Runs on the UI thread
+        Log.d("AsyncTask", "Background task finished with result: " + result);
+    }
+}
+                    `,
+                    tips: [
+                        'הסבירו את ארבעת שלבי ה-AsyncTask: `onPreExecute`, `doInBackground`, `onProgressUpdate`, ו-`onPostExecute`.',
+                        'היו מוכנים להסביר מדוע כדאי להימנע משימוש בו למשימות ארוכות מאוד.',
+                        'דעו כיצד להעביר נתונים ל-AsyncTask וכיצד לקבל תוצאות חזרה.'
+                    ]
+                },
+                'handler': {
+                    name: 'Handler',
+                    type: 'Background Processing',
+                    explanation: 'Handler מאפשר לך לשלוח ולהעביר הודעות (Messages) או פעולות (Runnables) בין חוטים (Threads). הוא חיוני עבור תקשורת בין חוט רקע לחוט הראשי, שכן רק ה-UI thread יכול לעדכן את ממשק המשתמש. ',
+                    dependencies: '',
+                    permissions: '',
+                    code: `
+import android.os.Handler;
+import android.os.Looper;
+import android.util.Log;
+
+public class MyHandlerExample {
+    private final Handler handler = new Handler(Looper.getMainLooper());
+
+    public void startTask() {
+        new Thread(() -> {
+            // Background work
+            try {
+                Thread.sleep(2000);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+
+            // Post a Runnable back to the UI thread
+            handler.post(() -> {
+                // UI updates here
+                Log.d("Handler", "UI updated from background thread");
+            });
+        }).start();
+    }
+}
+                    `,
+                    tips: [
+                        'הסבירו את המושגים `Handler`, `Looper`, ו-`MessageQueue`.',
+                        'היו מוכנים להסביר את ההבדל בין `post` לבין `sendMessage`.',
+                        'דעו כיצד להשתמש ב-Handler כדי למנוע את החסימה של ממשק המשתמש.'
+                    ]
+                },
+                'countdown-timer': {
+                    name: 'CountDownTimer',
+                    type: 'Timing',
+                    explanation: 'CountDownTimer היא מחלקה שימושית ליצירת טיימרים פשוטים. היא מאפשרת לך לציין משך זמן ולבצע פעולות במרווחי זמן קבועים עד שהטיימר מסתיים. היא אידיאלית עבור משחקים, אפליקציות אימון, או כל תכונה הדורשת ספירה לאחור.',
+                    dependencies: '',
+                    permissions: '',
+                    code: `
+import android.os.CountDownTimer;
+import android.widget.TextView;
+import android.util.Log;
+
+public class CountdownExample {
+    public void startTimer(long millisInFuture, long countDownInterval, TextView textView) {
+        new CountDownTimer(millisInFuture, countDownInterval) {
+            public void onTick(long millisUntilFinished) {
+                textView.setText("seconds remaining: " + millisUntilFinished / 1000);
+            }
+            public void onFinish() {
+                textView.setText("done!");
+            }
+        }.start();
+    }
+}
+                    `,
+                    tips: [
+                        'הסבירו את תפקיד המתודות `onTick` ו-`onFinish`.',
+                        'היו מוכנים להסביר כיצד לעצור או לבטל טיימר.',
+                        'דעו מה ההבדל בין CountDownTimer לבין TimerTask.'
+                    ]
+                },
+                'tts': {
+                    name: 'TextToSpeech (TTS)',
+                    type: 'Accessibility',
+                    explanation: 'TextToSpeech מאפשר לאפליקציה שלך להמיר טקסט מוקלד לדיבור, ובכך להנגיש את התוכן למשתמשים עם לקויות ראייה או לספק חוויה קולית. ',
+                    dependencies: '',
+                    permissions: '',
+                    code: `
+import android.speech.tts.TextToSpeech;
+import android.content.Context;
+import java.util.Locale;
+import android.util.Log;
+
+public class TtsExample {
+    private TextToSpeech tts;
+
+    public void initializeTts(Context context) {
+        tts = new TextToSpeech(context, status -> {
+            if (status == TextToSpeech.SUCCESS) {
+                int result = tts.setLanguage(new Locale("he", "IL"));
+                if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
+                    Log.e("TTS", "This Language is not supported");
+                } else {
+                    Log.d("TTS", "TTS initialized successfully");
+                }
+            } else {
+                Log.e("TTS", "Initialization Failed!");
+            }
+        });
+    }
+
+    public void speak(String text) {
+        if (tts != null) {
+            tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, null);
+        }
+    }
+}
+                    `,
+                    tips: [
+                        'הסבירו את מחזור החיים של TextToSpeech (`onCreate`, `onInit`, `onDestroy`).',
+                        'היו מוכנים להסביר כיצד לטפל בשפות שונות.',
+                        'דעו כיצד לעצור דיבור באמצע.'
+                    ]
+                },
+                'stt': {
+                    name: 'SpeechToText',
+                    type: 'Accessibility',
+                    explanation: 'SpeechToText מאפשר לאפליקציה שלך להמיר דיבור קולי של המשתמש לטקסט. רכיב זה חיוני עבור ממשקי משתמש קוליים, אפליקציות הערות קוליות, או כל אפליקציה המאפשרת קלט קולי.',
+                    dependencies: '',
+                    permissions: '<uses-permission android:name="android.permission.RECORD_AUDIO" />',
+                    code: `
+import android.content.Intent;
+import android.speech.RecognizerIntent;
+import android.app.Activity;
+import java.util.ArrayList;
+
+public class SttExample {
+    public static final int SPEECH_REQUEST_CODE = 100;
+
+    public void startSpeechRecognition(Activity activity) {
+        Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, "he-IL");
+        if (intent.resolveActivity(activity.getPackageManager()) != null) {
+            activity.startActivityForResult(intent, SPEECH_REQUEST_CODE);
+        }
+    }
+
+    // In onActivityResult
+    // @Override
+    // protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+    //     super.onActivityResult(requestCode, resultCode, data);
+    //     if (requestCode == SPEECH_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
+    //         ArrayList<String> matches = data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
+    //         if (matches != null && !matches.isEmpty()) {
+    //             String text = matches.get(0);
+    //             // Use the recognized text
+    //         }
+    //     }
+    // }
+}
+                    `,
+                    tips: [
+                        'הסבירו את תפקיד ה-`RecognizerIntent`.',
+                        'דעו כיצד לטפל בתוצאות שהתקבלו מהזיהוי הקולי.',
+                        'היו מוכנים להסביר את היתרונות של שימוש בממשק קולי.'
+                    ]
+                },
+                'microphone': {
+                    name: 'הקלטת מיקרופון',
+                    type: 'Media',
+                    explanation: 'הקלטת מיקרופון מאפשרת לאפליקציה שלך לתעד אודיו מקלט המיקרופון של המכשיר. רכיב זה חיוני עבור אפליקציות מקליט קול, אפליקציות הערות קוליות, או כל אפליקציה שדורשת קלט אודיו מהמשתמש.',
+                    dependencies: '',
+                    permissions: '<uses-permission android:name="android.permission.RECORD_AUDIO" />',
+                    code: `
+import android.media.MediaRecorder;
+import java.io.IOException;
+import android.util.Log;
+
+public class MicrophoneExample {
+    private MediaRecorder mediaRecorder;
+    private String audioFilePath;
+
+    public MicrophoneExample(String filePath) {
+        this.audioFilePath = filePath;
+    }
+
+    public void startRecording() {
+        mediaRecorder = new MediaRecorder();
+        mediaRecorder.setAudioSource(MediaRecorder.AudioSource.MIC);
+        mediaRecorder.setOutputFormat(MediaRecorder.OutputFormat.THREE_GPP);
+        mediaRecorder.setOutputFile(audioFilePath);
+        mediaRecorder.setAudioEncoder(MediaRecorder.AudioEncoder.AMR_NB);
+        try {
+            mediaRecorder.prepare();
+            mediaRecorder.start();
+            Log.d("Microphone", "Recording started");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void stopRecording() {
+        if (mediaRecorder != null) {
+            mediaRecorder.stop();
+            mediaRecorder.release();
+            mediaRecorder = null;
+            Log.d("Microphone", "Recording stopped");
+        }
+    }
+}
+                    `,
+                    tips: [
+                        'הסבירו את מחזור החיים של `MediaRecorder` (`prepare`, `start`, `stop`, `release`).',
+                        'היו מוכנים להסביר כיצד לטפל בקבצי אודיו שהוקלטו.',
+                        'דעו כיצד לטפל בהרשאת `RECORD_AUDIO`.'
+                    ]
+                },
+            };
+
+            function createComponentCard(id, name, type) {
+                const card = document.createElement('div');
+                card.id = `card-${id}`;
+                card.className = `p-6 bg-white rounded-2xl shadow-md hover:shadow-lg transition-shadow duration-300 cursor-pointer`;
+                card.dataset.componentId = id;
+                card.innerHTML = `
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">${name}</h3>
+                    <p class="text-sm font-semibold text-blue-600 mb-4">${type}</p>
+                    <button class="bg-blue-100 text-blue-800 py-2 px-4 rounded-xl text-sm font-medium">
+                        לחץ לדוגמת קוד
+                    </button>
+                `;
+                return card;
+            }
+
+            // Populate the components container
+            for (const id in componentsData) {
+                const component = componentsData[id];
+                const card = createComponentCard(id, component.name, component.type);
+                componentsContainer.appendChild(card);
+            }
+
+            // Event listeners for navigation
+            navProjectButton.addEventListener('click', () => {
+                mainPage.classList.add('hidden');
+                projectPage.classList.remove('hidden');
+            });
+
+            navComponentsButton.addEventListener('click', () => {
+                mainPage.classList.add('hidden');
+                componentsPage.classList.remove('hidden');
+            });
+            
+            backToMainFromProject.addEventListener('click', () => {
+                projectPage.classList.add('hidden');
+                mainPage.classList.remove('hidden');
+            });
+
+            backToMainFromComponents.addEventListener('click', () => {
+                componentsPage.classList.add('hidden');
+                mainPage.classList.remove('hidden');
+            });
+
+            componentsContainer.addEventListener('click', (event) => {
+                const card = event.target.closest('[data-component-id]');
+                if (card) {
+                    const componentId = card.dataset.componentId;
+                    const data = componentsData[componentId];
+                    if (data) {
+                        modalTitle.textContent = `${data.name}`;
+                        modalExplanation.textContent = data.explanation;
+                        
+                        // Set content and toggle visibility for sections
+                        modalDependenciesCode.textContent = data.dependencies || 'N/A';
+                        modalDependenciesSection.classList.toggle('hidden', !data.dependencies);
+
+                        modalPermissionsCode.textContent = data.permissions || 'N/A';
+                        modalPermissionsSection.classList.toggle('hidden', !data.permissions);
+
+                        modalCodeBlock.textContent = data.code || 'No code example provided.';
+                        modalCodeSection.classList.toggle('hidden', !data.code);
+
+                        modalTipsList.innerHTML = '';
+                        if (data.tips && data.tips.length > 0) {
+                            data.tips.forEach(tip => {
+                                const li = document.createElement('li');
+                                li.textContent = tip;
+                                modalTipsList.appendChild(li);
+                            });
+                            modalTipsSection.classList.remove('hidden');
+                        } else {
+                            modalTipsSection.classList.add('hidden');
+                        }
+                        
+                        modal.classList.remove('hidden');
+                    }
+                }
+            });
+
+            modalCloseButton.addEventListener('click', () => {
+                modal.classList.add('hidden');
+            });
+
+            // Requirements checker logic
+            checkRequirementsButton.addEventListener('click', () => {
+                const isDbChecked = dbCheckbox.checked;
+                const largeCount = document.querySelectorAll('input[name="large_expansion"]:checked').length;
+                const mediumCount = document.querySelectorAll('input[name="medium_expansion"]:checked').length;
+                const smallCount = document.querySelectorAll('input[name="small_expansion"]:checked').length;
+
+                resultMessageDiv.classList.remove('bg-green-100', 'bg-red-100', 'hidden');
+                resultText.classList.remove('text-green-800', 'text-red-800');
+
+                let isPass = false;
+                let message = '';
+
+                if (!isDbChecked) {
+                    message = 'על הפרויקט לכלול בסיס נתונים.';
+                } else if (largeCount === 0) {
+                    message = 'על הפרויקט לכלול לפחות הרחבה גדולה אחת.';
+                } else {
+                    // Check for Configuration 1: Large + Medium + 2 Small
+                    if (largeCount >= 1 && mediumCount >= 1 && smallCount >= 2) {
+                        isPass = true;
+                    }
+                    // Check for Configuration 2: Large + 2 Mediums
+                    else if (largeCount >= 1 && mediumCount >= 2) {
+                        isPass = true;
+                    }
+                    // If no configuration is met
+                    else {
+                        message = 'הפרויקט לא עומד בדרישות. יש לבחור אחת משתי התצורות:\\n1. בסיס נתונים + הרחבה גדולה + הרחבה בינונית + 2 הרחבות קטנות.\\n2. בסיס נתונים + הרחבה גדולה + 2 הרחבות בינוניות.';
+                    }
+                }
+
+                if (isPass) {
+                    resultMessageDiv.classList.add('bg-green-100');
+                    resultText.classList.add('text-green-800');
+                    resultText.innerHTML = 'כל הכבוד! הפרויקט עומד בדרישות בהצלחה. ';
+                } else {
+                    resultMessageDiv.classList.add('bg-red-100');
+                    resultText.classList.add('text-red-800');
+                    resultText.innerHTML = message;
+                }
+
+                resultMessageDiv.classList.remove('hidden');
+            });
+        });
+    </script>
+
+</body>
+</html>
